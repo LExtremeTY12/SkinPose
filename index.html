@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14101d">
+  <meta name="description" content="Try 3D poses with your Minecraft skin and download PNGs for your creations.">
+  <title>SkinPose — Skin Studio</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./js/render.js"></script>
+  <script defer src="./js/zip.js"></script>
+  <script defer src="./js/language.js"></script>
+  <script defer src="./js/app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="upload-icon" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v5h16v-5"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></symbol>
+    <symbol id="rotate" viewBox="0 0 24 24"><path d="M8 5a8 8 0 1 1-4 7m0-7h4v4m4-1v5l3 2"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+    <symbol id="archive" viewBox="0 0 24 24"><path d="M4 8h16v12H4zM3 4h18v4H3zm6 8h6"/></symbol>
+  </svg>
+  <a class="skip" href="#estudio" data-i18n="skip">Skip to the studio</a>
+  <main class="shell">
+    <div class="studio-heading">
+      <h1 data-i18n="heading">Skin Studio</h1>
+      <button type="button" class="language-toggle" id="language-toggle" lang="pt" title="Switch to Portuguese">Português</button>
+    </div>
+    <section class="studio" id="estudio" aria-label="Studio" data-i18n-label="studio">
+      <div class="stage panel">
+        <canvas id="viewport" tabindex="0" aria-label="3D model. Drag or use the arrow keys to rotate. Use plus and minus to zoom." data-i18n-label="viewport"></canvas>
+        <p class="stage-error" id="stage-error" hidden data-i18n="stageError">Your browser couldn’t start 3D rendering.</p>
+        <div class="stage-bottom">
+          <div><p class="stage-pose" id="active-name">Walking</p><p class="stage-hint" data-i18n="drag">Drag to rotate</p></div>
+          <div class="camera-controls">
+            <button type="button" class="icon-button" id="zoom-out" aria-label="Zoom out" data-i18n-label="zoomOut" title="Zoom out" data-i18n-title="zoomOut"><svg><use href="#minus"/></svg></button>
+            <button type="button" class="icon-button" id="zoom-in" aria-label="Zoom in" data-i18n-label="zoomIn" title="Zoom in" data-i18n-title="zoomIn"><svg><use href="#plus"/></svg></button>
+            <button type="button" class="icon-button" id="reset-camera" aria-label="Reset camera" data-i18n-label="resetCamera" title="Reset camera" data-i18n-title="resetCamera"><svg><use href="#reset"/></svg></button>
+            <button type="button" class="icon-button" id="spin" aria-pressed="false" aria-label="Auto-rotate" data-i18n-label="autoRotate" title="Auto-rotate" data-i18n-title="autoRotate"><svg><use href="#rotate"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <aside class="tools panel" aria-label="Skin and export" data-i18n-label="skinAndExport">
+        <section id="skin" class="tool-section">
+          <div class="section-title"><svg><use href="#cube"/></svg><h2 data-i18n="yourSkin">Your skin</h2></div>
+          <div class="skin-row">
+            <canvas id="skin-face" width="36" height="36" aria-hidden="true"></canvas>
+            <div class="skin-meta"><strong id="skin-name">Default skin</strong><small id="skin-size">PNG · 64 × 64</small></div>
+            <button id="restore-skin" class="icon-button" type="button" aria-label="Restore default skin" data-i18n-label="restoreSkin" title="Restore default skin" data-i18n-title="restoreSkin" hidden><svg><use href="#reset"/></svg></button>
+          </div>
+          <input id="upload" type="file" accept=".png,image/png" hidden>
+          <button id="drop" class="drop" type="button"><svg><use href="#upload-icon"/></svg><span><strong data-i18n="upload">Upload skin</strong><small data-i18n="drop">or drop a PNG here</small></span></button>
+          <div class="skin-options">
+            <label for="model" data-i18n="model">Model</label>
+            <select id="model"><option value="auto" data-i18n="automatic">Automatic</option><option value="classic" data-i18n="classic">Classic</option><option value="slim" data-i18n="slim">Slim</option></select>
+          </div>
+        </section>
+        <section class="tool-section export">
+          <div class="section-title"><svg><use href="#download"/></svg><h2 data-i18n="export">Export</h2></div>
+          <div class="export-fields">
+            <label for="size"><span data-i18n="resolution">Resolution</span><select id="size"><option value="512">512 × 512</option><option value="1024" selected>1024 × 1024</option><option value="2048">2048 × 2048</option></select></label>
+            <label for="background"><span data-i18n="background">Background</span><select id="background"><option value="transparent" data-i18n="transparent">Transparent</option><option value="purple" data-i18n="purple">Purple</option><option value="green" data-i18n="green">Green</option><option value="white" data-i18n="white">White</option></select></label>
+          </div>
+          <label class="layers"><input type="checkbox" id="layers" checked> <span data-i18n="layers">Show outer layer</span></label>
+          <button type="button" class="button primary" id="save-png" disabled><svg><use href="#download"/></svg> <span data-i18n="downloadPng">Download PNG</span></button>
+          <button type="button" class="button secondary" id="save-zip" disabled><svg><use href="#archive"/></svg> <span data-i18n="downloadZip">Pose ZIP</span> <span id="zip-count">1</span></button>
+        </section>
+        <p id="feedback" role="status" hidden></p>
+      </aside>
+    </section>
+    <section class="poses" id="poses" aria-labelledby="poses-title">
+      <div class="poses-header">
+        <h2 id="poses-title" data-i18n="poses">Poses</h2>
+        <button type="button" id="select-all" class="text-button"><svg><use href="#grid"/></svg><span>Select all for ZIP</span></button>
+      </div>
+      <div id="pose-grid" class="pose-grid"></div>
+    </section>
+  </main>
+</body>
+</html>
